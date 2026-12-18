@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://puiii-web.github.io/White-House-Chiang-Khan-Villa/sitemap.xml
