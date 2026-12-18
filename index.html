@@ -176,6 +176,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .hero-gallery-card > div,
     .hero-gallery-card > div > div,
     .hero-gallery-card .hero-stat-card { background-color: transparent; }
+    .hero-section .hero-stat-card,
+    .hero-section .history-details > summary,
+    .hero-section .hero-gallery-card > div,
+    .hero-section .hero-gallery-card > div > div {
+      background-color: transparent !important;
+    }
     .history-details { display: flex; flex-direction: column; gap: 0.75rem; }
     .history-details > p { order: 1; }
     .history-details > summary { order: 2; align-self: flex-start; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease; }
