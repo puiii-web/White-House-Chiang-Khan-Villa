@@ -168,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       html { scroll-behavior: auto; }
       .scroll-reveal { transition: none !important; transform: none !important; }
     }
-    .hero-title-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.35); background-image: linear-gradient(110deg, rgba(12,20,18,.76), rgba(12,20,18,.38)), url("image_1.webp"); background-size: cover; background-position: center 48%; box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+    .hero-title-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
     .history-details { display: flex; flex-direction: column; gap: 0.75rem; }
     .history-details > p { order: 1; }
     .history-details > summary { order: 2; align-self: flex-start; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease; }
