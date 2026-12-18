@@ -168,6 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       html { scroll-behavior: auto; }
       .scroll-reveal { transition: none !important; transform: none !important; }
     }
+    .hero-title-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.35); background-image: linear-gradient(110deg, rgba(12,20,18,.76), rgba(12,20,18,.38)), url("image_1.webp"); background-size: cover; background-position: center 48%; box-shadow: 0 12px 32px rgba(0,0,0,.12); }
     .history-details { display: flex; flex-direction: column; gap: 0.75rem; }
     .history-details > p { order: 1; }
     .history-details > summary { order: 2; align-self: flex-start; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease; }
@@ -223,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Editorial Split Hero -->
       <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-10 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
         <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col gap-gutter-md md:gap-gutter-lg">
-          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg" data-i18n="heroTitle">สัมผัสความสงบของสายน้ำโขง ณ บ้านตึกขาวหลังแรกของเชียงคาน</h1>
+          <div class="hero-title-card"><h1 class="relative z-10 font-headline text-display-lg-mobile md:text-display-lg text-white text-balance" data-design-text-token="display-lg" data-i18n="heroTitle">สัมผัสความสงบของสายน้ำโขง ณ บ้านตึกขาวหลังแรกของเชียงคาน</h1></div>
 
           <div class="flex flex-col gap-gutter-sm max-w-prose">
             <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty indent-8" data-design-text-token="body-md" data-i18n="heroDesc1">ในปี พ.ศ. 2498 &#34;บ้านตึกขาว&#34; สไตล์โคโลเนียลหลังแรกของเชียงคานได้ถือกำเนิดขึ้นริมฝั่งแม่น้ำโขง จากความตั้งใจของคุณอาศ สุวรรณสิงห์ คหบดีในยุคนั้น ที่สร้างบ้านหลังนี้ขึ้นเพื่อมอบเป็นของขวัญแด่ ย่าบัวศรี คุณย่าอันเป็นที่รัก โดยได้รับแรงบันดาลใจจากสถาปัตยกรรมสไตล์โคโลเนียลในนครเวียงจันทน์ ประเทศลาว ซึ่งเขาเคยไปสะดุดตาระหว่างการเดินทางไปทำการค้าในยุคที่เวียงจันทน์ยังคงกลิ่นอายแบบฝรั่งเศส</p>
