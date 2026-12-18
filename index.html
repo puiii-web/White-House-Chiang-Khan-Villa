@@ -161,6 +161,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .font-headline { font-family: 'Playfair', 'Noto Serif Thai', serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    /* Refined luxury scrolling and history disclosure */
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-reveal { transition: none !important; transform: none !important; }
+    }
+    .history-details { display: flex; flex-direction: column; gap: 0.75rem; }
+    .history-details > p { order: 1; }
+    .history-details > summary { order: 2; align-self: flex-start; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease; }
+    .history-details[open] > summary { margin-top: 0.15rem; }
+    .history-details > summary span:last-child { transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+    .scroll-reveal { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 750ms cubic-bezier(.2,.7,.2,1), transform 850ms cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+    .scroll-reveal.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+  
   </style>
 </head>
 <body class="relative bg-light-surface text-light-on-surface font-body antialiased">
@@ -212,12 +227,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-gutter-sm max-w-prose">
             <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty indent-8" data-design-text-token="body-md" data-i18n="heroDesc1">ในปี พ.ศ. 2498 &#34;บ้านตึกขาว&#34; สไตล์โคโลเนียลหลังแรกของเชียงคานได้ถือกำเนิดขึ้นริมฝั่งแม่น้ำโขง จากความตั้งใจของคุณอาศ สุวรรณสิงห์ คหบดีในยุคนั้น ที่สร้างบ้านหลังนี้ขึ้นเพื่อมอบเป็นของขวัญแด่ ย่าบัวศรี คุณย่าอันเป็นที่รัก โดยได้รับแรงบันดาลใจจากสถาปัตยกรรมสไตล์โคโลเนียลในนครเวียงจันทน์ ประเทศลาว ซึ่งเขาเคยไปสะดุดตาระหว่างการเดินทางไปทำการค้าในยุคที่เวียงจันทน์ยังคงกลิ่นอายแบบฝรั่งเศส</p>
-            <details class="group rounded-lg">
+            <details class="history-details group rounded-lg">
+              <p class="mt-0 font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty indent-8" data-design-text-token="body-md" data-i18n="heroDesc2">จากอดีตที่เคยเป็นบ้านพักตากอากาศและพื้นที่แห่งความอบอุ่น ที่เปิดต้อนรับบรรดาเครือญาติให้แวะเวียนมาพักพิง สร้างเสียงหัวเราะ และแบ่งปันเรื่องราวร่วมกันจากรุ่นสู่รุ่น จวบจนปี พ.ศ. 2568 บ้านตึกขาวหลังนี้ได้รับการปรับปรุงขึ้นใหม่อีกครั้ง เพื่อเปิดประตูต้อนรับนักเดินทางในฐานะ โฮมสเตย์ริมน้ำโขง ที่ยังคงเก็บรักษากลิ่นอายความคลาสสิกและมิตรไมตรีแบบบ้านญาติมิตรเอาไว้ พร้อมรอให้คุณมาพักผ่อนอย่างสบายใจ และสัมผัสบรรยากาศที่อบอุ่นเป็นกันเองเหมือนอยู่บ้าน</p>
               <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-label-lg font-medium text-light-primary transition-colors hover:bg-light-surface-container-low [&amp;::-webkit-details-marker]:hidden">
                 <span>อ่านเพิ่มเติม</span>
                 <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
-              <p class="mt-gutter-sm font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty indent-8" data-design-text-token="body-md" data-i18n="heroDesc2">จากอดีตที่เคยเป็นบ้านพักตากอากาศและพื้นที่แห่งความอบอุ่น ที่เปิดต้อนรับบรรดาเครือญาติให้แวะเวียนมาพักพิง สร้างเสียงหัวเราะ และแบ่งปันเรื่องราวร่วมกันจากรุ่นสู่รุ่น จวบจนปี พ.ศ. 2568 บ้านตึกขาวหลังนี้ได้รับการปรับปรุงขึ้นใหม่อีกครั้ง เพื่อเปิดประตูต้อนรับนักเดินทางในฐานะ โฮมสเตย์ริมน้ำโขง ที่ยังคงเก็บรักษากลิ่นอายความคลาสสิกและมิตรไมตรีแบบบ้านญาติมิตรเอาไว้ พร้อมรอให้คุณมาพักผ่อนอย่างสบายใจ และสัมผัสบรรยากาศที่อบอุ่นเป็นกันเองเหมือนอยู่บ้าน</p>
             </details>
           </div>
 
@@ -1444,5 +1459,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   </script>
 
+
+
+  <script>
+    // Gentle reveal as each section enters the viewport.
+    (function () {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll('main section, footer');
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      targets.forEach((el, index) => {
+        el.classList.add('scroll-reveal');
+        el.style.transitionDelay = (Math.min(index % 3, 2) * 70) + 'ms';
+      });
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach(el => observer.observe(el));
+    })();
+  </script>
 
 </body></html>
