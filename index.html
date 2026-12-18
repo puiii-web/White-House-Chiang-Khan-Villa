@@ -168,6 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       html { scroll-behavior: auto; }
       .scroll-reveal { transition: none !important; transform: none !important; }
     }
+    .hero-section { background-image: linear-gradient(rgba(250,250,245,.62), rgba(250,250,245,.62)), url("image_1.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 1rem; }
     .hero-intro-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 1rem; border-radius: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.55); background: transparent; box-shadow: 0 12px 32px rgba(0,0,0,.10); }
     .hero-gallery-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; padding: 1rem; border: 1px solid rgba(255,255,255,.6); background: transparent; box-shadow: 0 12px 32px rgba(0,0,0,.10); }
     .hero-booking-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; padding: 1rem; border: 1px solid rgba(255,255,255,.6); background: transparent; box-shadow: 0 12px 32px rgba(0,0,0,.10); }
@@ -228,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main id="top" class="flex-1">
       <!-- Editorial Split Hero -->
-      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-10 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+      <section class="hero-section max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-10 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
         <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col gap-gutter-md md:gap-gutter-lg">
           <div class="hero-intro-card">
             <div><h1 class="relative z-10 font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg" data-i18n="heroTitle">สัมผัสความสงบของสายน้ำโขง ณ บ้านตึกขาวหลังแรกของเชียงคาน</h1></div>
