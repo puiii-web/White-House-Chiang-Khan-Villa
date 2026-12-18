@@ -187,6 +187,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .history-details > summary { order: 2; align-self: flex-start; transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease; }
     .history-details[open] > summary { margin-top: 0.15rem; }
     .history-details > summary span:last-child { transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+
+    /* Hero layout: balanced columns, consistent actions, and visually frameless containers. */
+    .hero-section { align-items: stretch; }
+    .hero-section > div:first-child { min-width: 0; justify-content: space-between; }
+    .hero-intro-card,
+    .hero-gallery-card,
+    .hero-booking-card {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .hero-intro-card { padding: clamp(.5rem, 1.5vw, 1rem) 0; }
+    .hero-booking-card { padding: .25rem 0 0; gap: .75rem; }
+    .hero-booking-card > a {
+      min-height: 4rem;
+      padding: .85rem 1rem;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .hero-gallery-card { padding: 0; align-content: stretch; }
+    .hero-gallery-card > div,
+    .hero-gallery-card > div > div {
+      border: 0 !important;
+      border-radius: .5rem;
+    }
+    .hero-section .hero-stat-card {
+      min-height: 7rem;
+      padding: 1rem !important;
+      border: 0 !important;
+      border-radius: .5rem;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .hero-section .history-details > summary {
+      padding: .4rem 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+    @media (min-width: 1024px) {
+      .hero-section > div:first-child,
+      .hero-gallery-card { height: 100%; }
+      .hero-booking-card > a { min-height: 4.25rem; }
+    }
+    @media (max-width: 639px) {
+      .hero-gallery-card > div:first-child { min-height: 14rem; }
+      .hero-section .hero-stat-card { min-height: 6rem; }
+    }
     .scroll-reveal { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 750ms cubic-bezier(.2,.7,.2,1), transform 850ms cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
     .scroll-reveal.is-visible { opacity: 1; transform: translate3d(0,0,0); }
   
@@ -235,7 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main id="top" class="flex-1">
       <!-- Editorial Split Hero -->
-      <section class="hero-section max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-10 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+      <section class="hero-section max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-10 lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-stretch">
         <div class="order-2 lg:order-1 lg:col-span-6 flex flex-col gap-gutter-md md:gap-gutter-lg">
           <div class="hero-intro-card">
             <div><h1 class="relative z-10 font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg" data-i18n="heroTitle">สัมผัสความสงบของสายน้ำโขง ณ บ้านตึกขาวหลังแรกของเชียงคาน</h1></div>
