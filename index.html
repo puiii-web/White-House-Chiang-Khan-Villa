@@ -157,6 +157,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
+    /* Keep the Google Translate control hidden; visitors use the custom globe menu. */
+    #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .goog-te-banner-frame, .goog-te-gadget, .goog-te-balloon-frame { display: none !important; }
+    body { top: 0 !important; }
+
     html, body, .font-body, .font-title, .font-label { font-family: 'Poppins', 'Anuphan', 'Noto Sans Thai', sans-serif; }
     .font-headline { font-family: 'Playfair', 'Noto Serif Thai', serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -273,6 +278,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" data-lang-btn="zh" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="px-2.5 md:px-3 py-1 rounded-full hover:text-light-on-surface transition-colors duration-state-change cursor-pointer text-light-on-surface-variant">
               <span class="font-body text-label-sm" data-design-text-token="label-sm">中文</span>
             </button>
+          </div>
+
+          <div class="relative">
+            <button type="button" id="more-languages-toggle" aria-label="เลือกภาษาเพิ่มเติม" aria-expanded="false" aria-controls="more-languages-menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container hover:bg-light-surface-container-high transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+            </button>
+            <div id="more-languages-menu" class="hidden absolute right-0 top-full mt-2 z-50 min-w-44 max-h-80 overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface shadow-xl p-2" role="menu" aria-label="เลือกภาษา">
+              <button type="button" data-google-lang="lo" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">ລາວ</button>
+              <button type="button" data-google-lang="es" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">Español</button>
+              <button type="button" data-google-lang="ja" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">日本語</button>
+              <button type="button" data-google-lang="ko" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">한국어</button>
+              <button type="button" data-google-lang="vi" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">Tiếng Việt</button>
+              <button type="button" data-google-lang="de" role="menuitem" class="block w-full text-left px-3 py-2 rounded hover:bg-light-surface-container">Deutsch</button>
+            </div>
           </div>
 
           <a href="https://www.facebook.com/profile.php?id=61580234592981" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
@@ -1429,6 +1448,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     let currentLang = "th";
 
+    // Additional languages use Google Translate to translate the full page.
+    window.googleTranslateElementInit = function () {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: "th",
+          includedLanguages: "lo,es,ja,ko,vi,de",
+          autoDisplay: false
+        }, "google_translate_element");
+      }
+    };
+
+    function translateWholePage(lang) {
+      const select = document.querySelector("#google_translate_element select.goog-te-combo");
+      if (!select) {
+        alert("ระบบแปลภาษาเพิ่มเติมกำลังโหลด กรุณาลองอีกครั้งในอีกสักครู่");
+        return;
+      }
+      select.value = lang;
+      select.dispatchEvent(new Event("change"));
+      const menu = document.getElementById("more-languages-menu");
+      const toggle = document.getElementById("more-languages-toggle");
+      if (menu) menu.classList.add("hidden");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      document.documentElement.lang = lang;
+    }
+
+    document.addEventListener("click", e => {
+      const toggle = e.target.closest("#more-languages-toggle");
+      const menu = document.getElementById("more-languages-menu");
+      const menuItem = e.target.closest("[data-google-lang]");
+      if (toggle) {
+        const isOpen = menu && !menu.classList.contains("hidden");
+        if (menu) menu.classList.toggle("hidden", isOpen);
+        toggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        return;
+      }
+      if (menuItem) {
+        translateWholePage(menuItem.getAttribute("data-google-lang"));
+        return;
+      }
+      if (menu && !e.target.closest("#more-languages-menu")) {
+        menu.classList.add("hidden");
+        const button = document.getElementById("more-languages-toggle");
+        if (button) button.setAttribute("aria-expanded", "false");
+      }
+    });
+
     function setLanguage(lang) {
       currentLang = lang;
       const dict = translations[lang];
@@ -1615,4 +1681,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
+  <div id="google_translate_element" aria-hidden="true"></div>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 </body></html>
