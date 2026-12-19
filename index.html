@@ -1400,8 +1400,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         footerDesc: "欢迎通过 Facebook 主页私信或致电咨询空房与预订详情。",
         footerMeta: "White House Chiang Khan Villa · 泰国黎府清康步行街",
         readMore: "阅读更多"
-      },
+    };
 
+    Object.assign(translations, {
       lo: {
         ...translations.en,
         brandSub:"ຕຶກຂາວ · ສ້າງປີ 1955", navRooms:"ຫ້ອງພັກ ແລະ ລາຄາ", navAmenities:"ສິ່ງອຳນວຍຄວາມສະດວກ", navAtmosphere:"ບັນຍາກາດທີ່ພັກ",
@@ -1501,7 +1502,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         footerTitle:"White House Chiang Khan တွင် အနားယူရန် အသင့်ဖြစ်ပြီလား။", footerDesc:"အခန်းလွတ်ရှိမရှိနှင့် ဘွတ်ကင်အတွက် Facebook သို့မဟုတ် ဖုန်းဖြင့် ဆက်သွယ်ပါ။"
       }
 
-    };
+    });
 
     const roomDetails = {
       standard: {
