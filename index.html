@@ -650,7 +650,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest">
                 <div class="flex flex-col">
                   <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="rateLabel">เริ่มต้น</span>
-                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-pre-line" data-design-text-token="mono-md" data-i18n="rateSuperior">฿1,200 / คืน</span>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-pre-line" data-design-text-token="mono-md" data-i18n="rateSuperiorStart">เริ่มต้น ฿1,200 / คืน</span>
                 </div>
                 <button type="button" onclick="openRoomModal(&#39;superior&#39;, 4, this)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
@@ -700,7 +700,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest">
                   <div class="flex flex-col">
                     <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="rateLabel">เริ่มต้น</span>
-                    <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-pre-line" data-design-text-token="mono-md" data-i18n="rateDeluxe">฿1,500 / คืน</span>
+                    <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-pre-line" data-design-text-token="mono-md" data-i18n="rateDeluxeStart">เริ่มต้น ฿1,500 / คืน</span>
                   </div>
                   <button type="button" onclick="openRoomModal(&#39;deluxe&#39;, 1, this)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
@@ -1149,6 +1149,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rateStandard7Seasonal: "ตุลา-กุมภา ฿800–1,200 / คืน\nมีนา-กันยา ฿600–800 / คืน",
         rateSuperior: "ตุลา-กุมภา ฿1,400 / คืน\nมีนา-กันยา ฿1,200 / คืน",
         rateDeluxe: "ตุลา-กุมภา ฿1,800 / คืน\nมีนา-กันยา ฿1,500 / คืน",
+        rateDeluxeStart: "เริ่มต้น ฿1,500 / คืน",
+        rateSuperiorStart: "เริ่มต้น ฿1,200 / คืน",
         viewDetails: "ดูรายละเอียด",
         modalAmenitiesTitle: "สิ่งอำนวยความสะดวกในห้องพัก",
         modalContactTitle: "ติดต่อสอบถามและจองห้องพัก",
@@ -1241,6 +1243,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rateStandard7Seasonal: "October-February ฿800–1,200 / night\nMarch-September ฿600–800 / night",
         rateSuperior: "October-February ฿1,400 / night\nMarch-September ฿1,200 / night",
         rateDeluxe: "October-February ฿1,800 / night\nMarch-September ฿1,500 / night",
+        rateDeluxeStart: "From ฿1,500 / night",
+        rateSuperiorStart: "From ฿1,200 / night",
         viewDetails: "View Details",
         modalAmenitiesTitle: "In-Room Amenities",
         modalContactTitle: "Inquiries & Booking",
@@ -1333,6 +1337,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rateStandard7Seasonal: "10月-2月 ฿800–1,200 / 晚\n3月-9月 ฿600–800 / 晚",
         rateSuperior: "10月-2月 ฿1,400 / 晚\n3月-9月 ฿1,200 / 晚",
         rateDeluxe: "10月-2月 ฿1,800 / 晚\n3月-9月 ฿1,500 / 晚",
+        rateDeluxeStart: "起价 ฿1,500 / 晚",
+        rateSuperiorStart: "起价 ฿1,200 / 晚",
         viewDetails: "查看详情",
         modalAmenitiesTitle: "客房设施",
         modalContactTitle: "预订与咨询方式",
