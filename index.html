@@ -1649,6 +1649,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       currentLang = lang;
       const dict = translations[lang] || translations.en;
       document.documentElement.lang = lang;
+      const pageTitles = {
+        th: "White House Chiang Khan Villa | ที่พักริมแม่น้ำโขง เชียงคาน",
+        en: "White House Chiang Khan Villa | Mekong Riverside Stay",
+        zh: "清康白屋别墅 | 湄公河畔住宿",
+        lo: "White House Chiang Khan Villa | ທີ່ພັກແຄມແມ່ນ້ຳຂອງ ຊຽງຄານ",
+        es: "White House Chiang Khan Villa | Alojamiento junto al Mekong",
+        ja: "White House Chiang Khan Villa | メコン川沿いの宿",
+        ko: "White House Chiang Khan Villa | 메콩강변 숙소",
+        vi: "White House Chiang Khan Villa | Lưu trú bên sông Mekong",
+        de: "White House Chiang Khan Villa | Unterkunft am Mekong",
+        my: "White House Chiang Khan Villa | မဲခေါင်မြစ်ကမ်းဘေး တည်းခိုခန်း"
+      };
+      document.title = pageTitles[lang] || pageTitles.en;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      const pageDescriptions = {
+        th: "บ้านตึกขาวเชียงคาน ที่พักริมแม่น้ำโขง บ้านเก่าสไตล์โคโลเนียลตั้งแต่ปี 1955",
+        en: "A heritage colonial-style homestay by the Mekong River in Chiang Khan, welcoming guests since 1955.",
+        zh: "清康湄公河畔的殖民风格历史民宿，始建于1955年。",
+        lo: "ບ້ານພັກສະໄຕລ໌ໂຄໂລນຽວແຄມແມ່ນ້ຳຂອງ ຊຽງຄານ ສ້າງຕັ້ງແຕ່ປີ 1955",
+        es: "Alojamiento histórico de estilo colonial junto al río Mekong en Chiang Khan, desde 1955.",
+        ja: "1955年創業、チェンカーンのメコン川沿いにあるコロニアル様式の歴史ある宿。",
+        ko: "1955년부터 이어온 치앙칸 메콩강변의 콜로니얼 스타일 숙소입니다.",
+        vi: "Homestay phong cách thuộc địa bên sông Mekong tại Chiang Khan, từ năm 1955.",
+        de: "Historische Unterkunft im Kolonialstil am Mekong in Chiang Khan, seit 1955.",
+        my: "၁၉၅၅ ခုနှစ်မှစ၍ ချင်းခန်မြို့ မဲခေါင်မြစ်ကမ်းဘေးရှိ ကိုလိုနီခေတ်ပုံစံ တည်းခိုခန်း။"
+      };
+      if (metaDescription) metaDescription.setAttribute("content", pageDescriptions[lang] || pageDescriptions.en);
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
