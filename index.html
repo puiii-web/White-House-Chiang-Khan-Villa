@@ -1505,7 +1505,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         .map((_, i) => `<button type="button" onclick="goToSlide(this, ${i})" aria-label="Slide ${i + 1}" class="w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${i === 0 ? "bg-white w-3" : "bg-white/60 hover:bg-white/90"}"></button>`)
         .join("");
       syncCarouselDots(track);
-      const visibleRoomNumber = Number((cardTitle.match(/(\\d+)/) || [])[1] || roomNum);
+      const visibleRoomNumber = Number((cardTitle.match(/(\d+)/) || [])[1] || roomNum);
       const roomDescKey = type === "standard"
         ? (visibleRoomNumber === 6 || visibleRoomNumber === 5 || visibleRoomNumber === 7
             ? (visibleRoomNumber === 5 ? "descGroundTwin" : "descGroundQueen")
